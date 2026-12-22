@@ -5,10 +5,10 @@ current hour of the Top 2000 broadcast (25–31 December, Dutch time). The
 previous and next hours are dimmed, and you can scroll through the whole list.
 
 - Every hour the list scrolls to the new hour by itself.
-- After a manual scroll, a **Back to now** button appears. The view also goes
+- After a manual scroll, a **Terug naar nu** button appears. The view also goes
   back to the current hour after 2 minutes without touches.
 - The screen stays awake: it uses the Wake Lock API where available, with a
-  NoSleep.js video fallback. Tap **Tap to start** once to switch it on.
+  NoSleep.js video fallback. Tap **Tik om te starten** once to switch it on.
 
 ## Run it on the mini PC
 
@@ -28,7 +28,7 @@ To update later: `git pull && docker compose up -d --build`.
 1. Open `http://<mini-pc-ip>:2000` in Safari.
 2. Tap Share → **Add to Home Screen**. Starting it from the home screen hides
    the browser chrome.
-3. Open it and tap **Tap to start**.
+3. Open it and tap **Tik om te starten**.
 4. Extra safety: set Settings → Display & Brightness → Auto-Lock → **Never**.
    You can also use Guided Access to lock the iPad to this app.
 

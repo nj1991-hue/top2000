@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="nl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-  <title>Top 2000 now</title>
+  <title>Top 2000 nu</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="Top 2000">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#000000">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="icon" href="icon-192.png">
@@ -17,16 +17,16 @@
 <body>
   <header id="top">
     <div class="clock" id="clock">--:--</div>
-    <div class="now-label" id="nowLabel">Loading…</div>
+    <div class="now-label" id="nowLabel">Laden…</div>
   </header>
 
   <main id="list" aria-live="polite"></main>
 
-  <button id="restore" class="restore" hidden>Back to now</button>
+  <button id="restore" class="restore" hidden>Terug naar nu</button>
 
   <div id="start" class="start-overlay">
-    <button id="startBtn">Tap to start</button>
-    <p>Keeps the screen awake while the list is shown.</p>
+    <button id="startBtn">Tik om te starten</button>
+    <p>Houdt het scherm aan zolang de lijst te zien is.</p>
   </div>
 
   <script src="vendor/NoSleep.min.js"></script>

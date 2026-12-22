@@ -17,9 +17,11 @@
   const $start = document.getElementById("start");
   const $top = document.getElementById("top");
 
-  const fmtClock = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
-  const fmtDay = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, weekday: "long", day: "numeric", month: "long" });
-  const fmtHour = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
+  const fmtClock = new Intl.DateTimeFormat("nl-NL", { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
+  const fmtDay = new Intl.DateTimeFormat("nl-NL", { timeZone: TZ, weekday: "long", day: "numeric", month: "long" });
+  const fmtHour = new Intl.DateTimeFormat("nl-NL", { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
+  const fmtDate = new Intl.DateTimeFormat("nl-NL", { timeZone: TZ, day: "numeric", month: "long" });
+  const hhmm = (d) => fmtHour.format(d).replace(":", ".");
 
   let hours = [];      // [{start, end, songs, el}]
   let currentIdx = -1;
@@ -28,7 +30,7 @@
 
   // ---------- rendering ----------
   function moveHtml(s) {
-    if (s.status === "new") return `<div class="move new">NEW</div>`;
+    if (s.status === "new") return `<div class="move new">NIEUW</div>`;
     if (s.status === "re-entry") return `<div class="move re">RE</div>`;
     const d = s.prev - s.rank;
     if (d > 0) return `<div class="move up">▲ ${d}<small>was ${s.prev}</small></div>`;
@@ -47,13 +49,13 @@
       el.className = "hour dim";
       const first = h.songs[0].rank, last = h.songs[h.songs.length - 1].rank;
       el.innerHTML =
-        `<div class="hour-head"><h2>${esc(fmtDay.format(start))} · ${fmtHour.format(start)}–${fmtHour.format(end)}</h2>` +
-        `<span class="range">${first}–${last}</span></div>` +
+        `<div class="hour-head"><div class="bar"><h2>${esc(fmtDate.format(start))} ${hhmm(start)}–${hhmm(end)} uur</h2>` +
+        `<span class="range">${first}–${last}</span></div></div>` +
         `<ol class="songs">` +
         h.songs.map((s) =>
           `<li class="song"><div class="rank">${s.rank}</div>` +
-          `<div class="meta"><div class="title">${esc(s.title)}</div>` +
-          `<div class="artist">${esc(s.artist)}${s.year ? ` <span class="year">· ${s.year}</span>` : ""}</div></div>` +
+          `<div class="title">${esc(s.title)}</div>` +
+          `<div class="artist">${esc(s.artist)}${s.year ? ` <span class="year">· ${s.year}</span>` : ""}</div>` +
           moveHtml(s) + `</li>`).join("") +
         `</ol>`;
       frag.appendChild(el);
@@ -75,12 +77,12 @@
     if (t < first.start) {
       const mins = Math.ceil((first.start - t) / 60000);
       const d = Math.floor(mins / 1440), h = Math.floor((mins % 1440) / 60), m = mins % 60;
-      html = `<strong>Starts in ${d ? d + "d " : ""}${h}h ${m}m</strong>${esc(fmtDay.format(new Date(first.start)))}`;
+      html = `<strong>Begint over ${d ? d + "d " : ""}${h}u ${m}m</strong>${esc(fmtDay.format(new Date(first.start)))}`;
     } else if (t >= last.end) {
-      html = `<strong>That's a wrap!</strong>See you next year`;
+      html = `<strong>Dat was het!</strong>Tot volgend jaar`;
     } else {
       const h = hours[currentIdx];
-      html = `<strong>On air now</strong>${esc(fmtDay.format(new Date(h.start)))}`;
+      html = `<strong>Nu op de radio</strong>${esc(fmtDay.format(new Date(h.start)))}`;
     }
     if ($nowLabel.innerHTML !== html) $nowLabel.innerHTML = html;
   }
@@ -94,22 +96,10 @@
     currentIdx = idx;
     hours[idx].el.classList.add("current");
     hours[idx].el.classList.remove("dim");
-    fitRows();
     return true;
   }
 
-  // Size rows so the whole current hour fits between the headers.
-  const ROW_MIN = 44, ROW_MAX = 96;
-  function fitRows() {
-    if (currentIdx < 0) return;
-    const sec = hours[currentIdx].el;
-    const avail = window.innerHeight - $top.getBoundingClientRect().height
-      - sec.querySelector(".hour-head").getBoundingClientRect().height;
-    const n = sec.querySelectorAll("li.song").length;
-    const h = Math.max(ROW_MIN, Math.min(ROW_MAX, Math.floor(avail / n)));
-    document.documentElement.style.setProperty("--row-h", h + "px");
-  }
-  window.addEventListener("resize", () => { fitRows(); if (!userMode) scrollToCurrent(false); });
+  window.addEventListener("resize", () => { if (!userMode) scrollToCurrent(false); });
 
   function scrollToCurrent(smooth) {
     hours[currentIdx].el.scrollIntoView({ block: "start", behavior: smooth ? "smooth" : "auto" });
@@ -179,5 +169,5 @@
       scrollToCurrent(false);
       setInterval(tick, 1000);
     })
-    .catch((err) => { $nowLabel.textContent = "Could not load playlist"; console.error(err); });
+    .catch((err) => { $nowLabel.textContent = "Kan de lijst niet laden"; console.error(err); });
 })();
