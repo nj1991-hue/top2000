@@ -192,3 +192,45 @@ section.current .rank { background: #555; }
   font-size: 28px;
   font-weight: 700;
 }
+
+/* ---------- phones (portrait) ----------
+   The iPad layout above is untouched. On narrow screens the title and the
+   artist share one column on two lines and may wrap, so nothing is cut off. */
+@media (max-width: 600px) {
+  :root {
+    --header-h: 56px;
+    --hour-h: 36px;
+    --rank-w: 2.6em;
+    --pad: 8px;
+  }
+
+  .clock { font-size: 30px; }
+  .now-label { font-size: 13px; }
+  .now-label strong { font-size: 16px; }
+
+  .hour-head .bar { padding: 0 8px 0 calc(var(--rank-w) + 8px); font-size: 15px; }
+  .hour-head .range { font-size: 13px; }
+  section.current .hour-head h2::after { margin-left: 6px; padding: 1px 5px; font-size: 11px; }
+
+  li.song {
+    grid-template-columns: var(--rank-w) minmax(0, 1fr) auto;
+    grid-template-areas:
+      "rank title  move"
+      "rank artist move";
+    row-gap: 3px;
+    column-gap: 8px;
+    height: auto;
+    min-height: 50px;
+    padding: 5px 0;
+    line-height: 1.2;
+  }
+  .rank   { grid-area: rank; font-size: 15px; margin: -5px 0; }
+  .title  { grid-area: title; align-self: end; font-size: 17px; font-weight: 700; }
+  .artist { grid-area: artist; align-self: start; font-size: 15px; color: #555; }
+  .title, .artist { white-space: normal; overflow-wrap: anywhere; }
+
+  .move { grid-area: move; min-width: 3.6em; font-size: 13px; }
+  .move small { font-size: 11px; }
+
+  .restore { font-size: 18px; padding: 14px 24px; }
+}
