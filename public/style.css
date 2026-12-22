@@ -135,7 +135,6 @@ li.song {
 section.current .rank { background: #555; }
 
 .title, .artist { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.artist .year { color: var(--muted); }
 
 .move {
   min-width: 5.5em;

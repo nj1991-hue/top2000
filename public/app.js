@@ -55,7 +55,7 @@
         h.songs.map((s) =>
           `<li class="song"><div class="rank">${s.rank}</div>` +
           `<div class="title">${esc(s.title)}</div>` +
-          `<div class="artist">${esc(s.artist)}${s.year ? ` <span class="year">· ${s.year}</span>` : ""}</div>` +
+          `<div class="artist">${esc(s.artist)}</div>` +
           moveHtml(s) + `</li>`).join("") +
         `</ol>`;
       frag.appendChild(el);
