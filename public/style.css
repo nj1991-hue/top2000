@@ -1,12 +1,14 @@
 :root {
-  --bg: #111214;
-  --surface: #1a1c1f;
-  --line: #2a2d31;
-  --text: #f3f1ee;
-  --muted: #9a9ca1;
+  --bg: #ffffff;
+  --surface: #f1f1ef;
+  --line: #d9d9d6;
+  --rule: #2b2b2b;
+  --text: #1c1c1c;
+  --muted: #6e6e6b;
   --accent: #e5322d;
-  --up: #43c47a;
-  --down: #ef6b5b;
+  --up: #2f7a4b;
+  --down: #c23b33;
+  --serif: Georgia, "Times New Roman", Times, serif;
   --header-h: 68px;
   --hour-h: 48px;
   --row-h: 72px; /* set by app.js so the current hour fits the screen */
@@ -36,14 +38,15 @@ header {
   justify-content: space-between;
   gap: 16px;
   background: var(--bg);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 4px double var(--rule);
 }
 
 .clock {
+  font-family: var(--serif);
   font-size: 40px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -1px;
+  letter-spacing: -.5px;
 }
 
 .now-label {
@@ -52,7 +55,7 @@ header {
   font-size: 15px;
   line-height: 1.25;
 }
-.now-label strong { color: var(--text); display: block; font-size: 19px; }
+.now-label strong { color: var(--text); display: block; font-size: 19px; font-family: var(--serif); }
 
 main { padding-bottom: 60vh; }
 
@@ -73,9 +76,10 @@ section.hour.dim .songs, section.hour.dim .hour-head > * { opacity: .32; filter:
   align-items: center;
   justify-content: space-between;
   background: var(--surface);
+  border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--line);
 }
-.hour-head h2 { margin: 0; font-size: 20px; font-weight: 700; }
+.hour-head h2 { margin: 0; font-family: var(--serif); font-size: 20px; font-weight: 700; }
 .hour-head .range { color: var(--muted); font-size: 16px; font-variant-numeric: tabular-nums; }
 section.current .hour-head { box-shadow: inset 6px 0 0 var(--accent); }
 section.current .hour-head h2::after {
@@ -104,8 +108,9 @@ li.song {
 }
 
 .rank {
+  font-family: var(--serif);
   font-size: calc(var(--row-h) * .5);
-  font-weight: 800;
+  font-weight: 700;
   text-align: right;
   font-variant-numeric: tabular-nums;
   letter-spacing: -1px;
@@ -113,7 +118,7 @@ li.song {
 
 .meta { min-width: 0; }
 .title, .artist { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.title { font-size: calc(var(--row-h) * .34); font-weight: 650; line-height: 1.2; }
+.title { font-family: var(--serif); font-size: calc(var(--row-h) * .34); font-weight: 650; line-height: 1.2; }
 .artist { font-size: calc(var(--row-h) * .26); color: var(--muted); line-height: 1.25; }
 .artist .year { opacity: .75; }
 
@@ -143,7 +148,7 @@ li.song {
   color: #fff;
   font-size: 22px;
   font-weight: 700;
-  box-shadow: 0 8px 24px rgba(0,0,0,.5);
+  box-shadow: 0 6px 18px rgba(0,0,0,.18);
 }
 .restore[hidden] { display: none; }
 
@@ -156,7 +161,7 @@ li.song {
   align-items: center;
   justify-content: center;
   gap: 16px;
-  background: rgba(17,18,20,.94);
+  background: rgba(255,255,255,.95);
   color: var(--muted);
   font-size: 18px;
 }
