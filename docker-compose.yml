@@ -1,0 +1,8 @@
+services:
+  top2000:
+    build: .
+    image: top2000:local
+    container_name: top2000
+    ports:
+      - "2000:80"
+    restart: unless-stopped
