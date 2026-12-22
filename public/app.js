@@ -31,7 +31,7 @@
   // ---------- rendering ----------
   function moveHtml(s) {
     if (s.status === "new") return `<div class="move new">NIEUW</div>`;
-    if (s.status === "re-entry") return `<div class="move re">RE</div>`;
+    if (s.status === "re-entry") return `<div class="move re">TERUG</div>`;
     const d = s.prev - s.rank;
     if (d > 0) return `<div class="move up">▲ ${d}<small>was ${s.prev}</small></div>`;
     if (d < 0) return `<div class="move down">▼ ${-d}<small>was ${s.prev}</small></div>`;
