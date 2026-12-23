@@ -116,9 +116,12 @@ li.song {
   column-gap: 10px;
   height: var(--row-h);
   margin-bottom: var(--gap);
+  padding-right: 10px;
   font-size: 22px;
   line-height: 1;
 }
+/* zebra: white, light grey, white, ... */
+li.song:nth-child(even) { background: #ececec; }
 
 .rank {
   align-self: stretch;
@@ -221,7 +224,7 @@ section.current .rank { background: #555; }
     column-gap: 8px;
     height: auto;
     min-height: 50px;
-    padding: 5px 0;
+    padding: 5px 8px 5px 0;
     line-height: 1.2;
   }
   .rank   { grid-area: rank; font-size: 15px; margin: -5px 0; }
@@ -233,4 +236,33 @@ section.current .rank { background: #555; }
   .move small { font-size: 11px; }
 
   .restore { font-size: 18px; padding: 14px 24px; }
+}
+
+/* ---------- desktop (mouse, wide window) ----------
+   Readable from across the room: rows grow with the window height so that
+   13 songs (enough for most hours) fill the screen below the two bars, and
+   the text scales with the row. Touch devices (iPad, iPhone) are unaffected. */
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  :root {
+    --header-h: 84px;
+    --hour-h: 54px;
+    --gap: 4px;
+    --row-h: clamp(46px, calc((100vh - var(--header-h) - var(--hour-h) - 2 * var(--gap)) / 13 - var(--gap)), 110px);
+    --pad: 24px;
+  }
+
+  .clock { font-size: 52px; }
+  .now-label { font-size: 20px; }
+  .now-label strong { font-size: 26px; }
+
+  .hour-head .bar { font-size: 30px; padding-right: 16px; }
+  .hour-head .range { font-size: 24px; }
+  section.current .hour-head h2::after { font-size: 17px; vertical-align: 4px; }
+
+  li.song { font-size: calc(var(--row-h) * .46); column-gap: .5em; padding-right: 16px; }
+  .rank { font-size: calc(var(--row-h) * .40); }
+  .move { font-size: calc(var(--row-h) * .30); }
+  .move small { font-size: calc(var(--row-h) * .24); margin-top: .15em; }
+
+  .restore { font-size: 28px; padding: 20px 38px; }
 }
